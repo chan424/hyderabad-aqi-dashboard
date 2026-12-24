@@ -1,38 +1,43 @@
-# Hyderabad AQI Dashboard
+# Hyderabad air today
 
-Real-time Air Quality Index (AQI) monitoring and visualization dashboard for Hyderabad, India.
+What is in the air right now, what it means for your day, and how the week has gone.
 
-## Overview
-This project provides a web-based dashboard to track and visualize current and historical AQI levels across Hyderabad using publicly available air quality data sources (e.g., CPCB, IQAir, or OpenAQ).
+**Open it: https://chan424.github.io/hyderabad-aqi-dashboard/**
 
-## Features
-- Real-time AQI display for multiple locations in Hyderabad
-- Interactive maps with pollution hotspots
-- Historical trends and charts (PM2.5, PM10, NO2, etc.)
-- Color-coded AQI categories with health advisories
-- Responsive design for desktop and mobile
+It is a static page. There is nothing to install, no account and no key, and files you choose are read on your device and never uploaded.
 
-## Tech Stack
-- **Frontend**: HTML, CSS, JavaScript (or React/Vue)
-- **Data**: Public AQI APIs
-- **Visualization**: Chart.js / Plotly / Leaflet maps
-- **Backend** (optional): Python Flask/FastAPI or Node.js
+## How it works
 
-## Getting Started
-1. Clone the repository
-2. Install dependencies (if any)
-3. Configure API keys for data sources
-4. Run the local server and open in browser
+Hourly CAMS model values are averaged over the windows India’s index requires (24 hours, or 8 for ozone and CO), converted with the CPCB breakpoints, and the worst pollutant sets the AQI.
 
-## Data Sources
-- Central Pollution Control Board (CPCB)
-- IQAir / OpenAQ
-- Local weather APIs for correlation
+Air quality comes from the Copernicus Atmosphere Monitoring Service (CAMS) global model and weather from ERA5 and forecast models, both through [Open-Meteo](https://open-meteo.com/) under CC BY 4.0. These are model values averaged over about 45 km, not monitor readings. For official bulletins use [CPCB](https://airquality.cpcb.gov.in/).
 
-## Future Enhancements
-- Predictive forecasting integration
-- User alerts for high AQI days
-- Station-level detailed views
+## Run it yourself
 
-## License
-MIT
+```sh
+python -m http.server 8000
+```
+
+Then open http://localhost:8000. Any static file server works.
+
+## Tests
+
+```sh
+node --test tests/
+```
+
+Node 22 or newer, no packages to install. The same tests run on every push.
+
+## Where things are
+
+| File | What it holds |
+| --- | --- |
+| `app.js` | This page |
+| `core/` | AQI formula, statistics, charts and styles shared with the sister projects |
+| `tests/` | Tests for the formulas and models |
+
+`core/` is generated from [chan424.github.io](https://github.com/chan424/chan424.github.io). Change it there, so every project gets the fix.
+
+## Licence
+
+Code: [MIT](LICENSE). Data: CC BY 4.0, credit Open-Meteo and CAMS.
